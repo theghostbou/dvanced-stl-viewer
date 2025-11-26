@@ -31,6 +31,9 @@ class STLViewerApp {
 
     async init() {
         try {
+            // Wait for all dependencies to be loaded
+            await this.waitForDependencies();
+
             // Initialize core components
             this.scene = new Scene();
             this.camera = new Camera(this.canvas);
@@ -70,6 +73,30 @@ class STLViewerApp {
             console.error('Failed to initialize STL Viewer App:', error);
             alert('Error initializing application: ' + error.message);
         }
+    }
+
+    // Wait for all dependencies to be loaded
+    waitForDependencies() {
+        return new Promise((resolve, reject) => {
+            const checkDependencies = () => {
+                if (window.THREE &&
+                    window.THREE.STLLoader &&
+                    window.THREE.OrbitControls &&
+                    // Check for exporters used in advanced features
+                    (typeof THREE.OBJExporter !== 'undefined' ||
+                     typeof THREE.GLTFExporter !== 'undefined' ||
+                     typeof THREE.PLYExporter !== 'undefined')) {
+                    resolve();
+                } else {
+                    console.log('Waiting for Three.js dependencies...');
+                    setTimeout(checkDependencies, 100);
+                }
+            };
+
+            // Set timeout to avoid infinite waiting
+            setTimeout(() => reject(new Error('Three.js dependencies failed to load')), 15000);
+            checkDependencies();
+        });
     }
 
     initializeAdvancedFeatures() {
