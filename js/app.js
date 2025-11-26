@@ -123,32 +123,37 @@ class STLViewerApp {
     }
 
     setupEventListeners() {
-        // File upload elements
-        const fileInput = document.getElementById('file-input');
-        const uploadBtn = document.getElementById('upload-btn');
-        const dropZone = document.getElementById('drop-zone');
+        // Use a timeout to ensure DOM elements are created before attaching event listeners
+        setTimeout(() => {
+            // File upload elements
+            const fileInput = document.getElementById('file-input');
+            const uploadBtn = document.getElementById('upload-btn');
+            const dropZone = document.getElementById('drop-zone');
 
-        if (fileInput && uploadBtn) {
-            // Upload button click
-            uploadBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                fileInput.click();
-            });
+            if (fileInput && uploadBtn) {
+                // Upload button click
+                uploadBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    fileInput.click();
+                });
 
-            // File input change
-            fileInput.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) {
-                    this.handleFileUpload(e.target.files[0]);
-                }
-            });
-        }
+                // File input change
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files && e.target.files[0]) {
+                        this.handleFileUpload(e.target.files[0]);
+                    }
+                });
+            }
 
-        // Setup drag and drop across entire page
-        this.setupDragAndDrop();
+            // Setup drag and drop across entire page
+            this.setupDragAndDrop();
 
-        // Advanced features event listeners
-        this.setupAdvancedEventListeners();
+            // Advanced features event listeners (with timeout to ensure elements exist)
+            setTimeout(() => {
+                this.setupAdvancedEventListeners();
+            }, 500);
+        }, 500);
     }
 
     setupAdvancedEventListeners() {

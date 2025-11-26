@@ -122,24 +122,8 @@ class Panels {
     }
 
     setupAdvancedEventListeners() {
-        // Material selection
-        const materialSelect = document.getElementById('material-select');
-        if (materialSelect) {
-            materialSelect.addEventListener('change', (e) => {
-                if (window.STLViewerApp) {
-                    window.STLViewerApp.currentMaterial = e.target.value;
-                }
-            });
-        }
-
-        // Update layer height display
-        const layerHeightSlider = document.getElementById('layer-height');
-        const layerHeightValue = document.getElementById('layer-height-value');
-        if (layerHeightSlider && layerHeightValue) {
-            layerHeightSlider.addEventListener('input', (e) => {
-                layerHeightValue.textContent = `${e.target.value} mm`;
-            });
-        }
+        // We'll set up these event listeners in the main app.js instead
+        // to ensure they're properly connected after all DOM elements are created
     }
 
     updateModelInfo(info) {
