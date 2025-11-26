@@ -1,0 +1,21 @@
+{
+  "name": "Advanced STL Viewer",
+  "short_name": "STL Viewer",
+  "description": "A powerful web-based STL file viewer with advanced features for 3D printing",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0d0d",
+  "theme_color": "#ff6b35",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

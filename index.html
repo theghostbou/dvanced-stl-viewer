@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced STL Viewer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Add to home screen for Android -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="STL Viewer">
+    <!-- Add to home screen for iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body>
+    <div id="app">
+        <!-- Header with Logo and Info -->
+        <header class="header">
+            <h1>STL Viewer</h1>
+        </header>
+
+        <div class="main-layout">
+            <!-- Sidebar Left - Upload & Tools -->
+            <aside class="sidebar sidebar-left">
+                <div class="upload-section">
+                    <input type="file" id="file-input" accept=".stl" hidden>
+                    <button id="upload-btn" class="btn-primary">Open STL File</button>
+                    <div class="drag-drop-area" id="drop-zone">
+                        <span>or drag file here</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Tools</h3>
+                    <div class="control-group">
+                        <label>Display Mode:</label>
+                        <select id="view-mode">
+                            <option value="solid">Solid</option>
+                            <option value="wireframe">Wireframe</option>
+                            <option value="flat">Flat Shaded</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Model Color:</label>
+                        <input type="color" id="model-color" value="#ff6b35">
+                    </div>
+                    <div class="control-group">
+                        <label>Background Color:</label>
+                        <input type="color" id="bg-color" value="#1a1a1a">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main area with Canvas -->
+            <main class="viewer-container">
+                <canvas id="render-canvas"></canvas>
+                <div class="loading-overlay" id="loading">
+                    <div class="spinner"></div>
+                    <p>Loading model...</p>
+                </div>
+            </main>
+
+            <!-- Sidebar Right - Model Info & Settings -->
+            <aside class="sidebar sidebar-right">
+                <div class="sidebar-section">
+                    <h3>Model Information</h3>
+                    <div id="model-info" class="model-info">
+                        <p>No model loaded</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Settings</h3>
+                    <button id="reset-view" class="btn-secondary">Reset View</button>
+                    <button id="toggle-grid" class="btn-secondary">Grid on/off</button>
+                    <button id="toggle-axis" class="btn-secondary">Axes on/off</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Three.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/loaders/STLLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/exporters/OBJExporter.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/exporters/GLTFExporter.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/exporters/PLYExporter.js"></script>
+
+    <!-- Core Modules -->
+    <script src="js/core/scene.js"></script>
+
+    <!-- Utility Functions -->
+    <script src="js/utils/helpers.js"></script>
+
+    <!-- UI Components -->
+    <script src="js/ui/panels.js"></script>
+    <script src="js/ui/colorpicker.js"></script>
+    <script src="js/ui/sidebar.js"></script>
+
+    <!-- Advanced Features -->
+    <!-- Analysis -->
+    <script src="js/features/analysis/stlAnalysis.js"></script>
+    <!-- Rendering -->
+    <script src="js/features/rendering/advancedRenderer.js"></script>
+    <!-- Export -->
+    <script src="js/features/export/screenshotExport.js"></script>
+    <script src="js/features/export/formatExport.js"></script>
+    <!-- Comparison -->
+    <script src="js/features/comparison/modelComparison.js"></script>
+    <!-- Repair -->
+    <script src="js/features/repair/errorAnalysis.js"></script>
+    <!-- Slicing -->
+    <script src="js/features/slicing/slicePreview.js"></script>
+    <!-- Report -->
+    <script src="js/features/report/printabilityReport.js"></script>
+    <!-- Simplification -->
+    <script src="js/features/simplification/meshDecimation.js"></script>
+    <!-- Multi-Model -->
+    <script src="js/features/multimodel/workspace.js"></script>
+
+    <!-- Main Application -->
+    <script src="js/app.js"></script>
+</body>
+</html>
